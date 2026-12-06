@@ -1,0 +1,77 @@
+freight-audit 0.1.0
+All data is synthetic: invented carriers, contract rates and diesel index. Not legal or accounting advice.
+
+Invoices 2,422 from 4 carriers, shipped 2026-01-05 to 2026-06-30, as of 2026-08-15
+Billed $1,507,004.41; recoverable $19,542.63 (1.30% of billed) on 410 dispute lines
+Findings 428 (406 error, 22 warning) on 428 invoices (17.7%)
+Status duplicate 14, future-dated 4, no shipment record 6, rated 2,398
+
+What stands out
+- Birch Freight's contract moved to a new fuel table on 2026-04-06, but all 305 of its invoices for freight shipped since then still bill the superseded table, to the cent: $5,926.95 of fuel over contract. Before the change, 0 of 324 were off.
+- Alder LTL billed 11 shipments a second time under a new pro number, 18 to 40 days after the first invoice, for $5,014.72; 11 of the second bills were already paid ($5,014.72).
+- 3 more invoices repeat a pro number that was already billed (Dogwood Parcel), $110.83.
+
+Carrier scorecards
+carrier          mode    invoices       billed  flagged  error rate  recoverable  % billed        top issue
+---------------  ------  --------  -----------  -------  ----------  -----------  --------  ---------------
+Birch Freight    LTL          630  $261,360.91      326       51.7%    $6,935.78     2.65%  FA003 $5,926.95
+Alder LTL        LTL          711  $312,569.38       40        5.6%    $6,877.30     2.20%  FA001 $5,014.72
+Cedar Truckload  FTL          260  $901,966.52       13        5.0%    $5,270.07     0.58%  FA002 $2,837.45
+Dogwood Parcel   parcel       821   $31,107.60       49        6.0%      $459.48     1.48%    FA001 $110.83
+
+By rule
+rule   severity  count  recoverable                                                                           title
+-----  --------  -----  -----------  ------------------------------------------------------------------------------
+FA001  error        14    $5,125.55  Duplicate billing (same pro, or same BOL, carrier and total within the window)
+FA002  error        16    $2,968.43                                                 Linehaul over the contract rate
+FA003  error       310    $6,081.33                        Fuel surcharge over the contract table for the ship week
+FA004  error         9      $494.98                                                 Accessorial not in the contract
+FA005  error        12      $473.55                            Accessorial billed but not requested on the shipment
+FA006  error        10      $204.00                                             Accessorial over the contract price
+FA007  error        10      $646.08                             Billed weight over shipment weight beyond tolerance
+FA008  warning       8      $258.20                                  Freight class differs from the shipment record
+FA009  error         6    $2,897.62                              Invoice for a shipment not in the shipment records
+FA010  error         4        $0.00                                                Ship date after the invoice date
+FA011  warning       5        $0.00                                  Invoice later than the contract billing window
+FA012  warning       9      $199.89                                                   Early-payment discount missed
+FA013  error         7      $193.00                                           Invoice lines do not sum to the total
+FA014  error         4        $0.00                                                Negative amount on a charge line
+FA015  error         4        $0.00                                       Ship or invoice date after the as-of date
+
+Top lanes by recoverable
+lane     invoices       billed  findings  recoverable
+-------  --------  -----------  --------  -----------
+462-640       123  $139,532.70         7    $2,253.43
+303-640       147  $110,149.15         5    $2,066.12
+462-606       181  $170,226.18        36    $1,627.76
+462-802       142   $41,416.25        38    $1,271.65
+303-606       171  $131,664.39        25    $1,262.67
+303-802       174   $62,126.81        44    $1,092.10
+303-972       138   $42,249.81        35    $1,030.15
+303-752       124   $90,608.47        32    $1,018.75
+303-850       100   $29,236.98         6      $863.54
+462-441       102  $105,228.93        19      $854.51
+
+By ship month
+month    invoices       billed  findings  recoverable
+-------  --------  -----------  --------  -----------
+2026-01       385  $239,845.42        29    $3,083.77
+2026-02       381  $211,331.89        20    $1,887.95
+2026-03       432  $265,509.18        28    $2,210.00
+2026-04       415  $283,299.67       111    $5,248.54
+2026-05       401  $238,057.09       121    $4,578.63
+2026-06       408  $268,961.16       119    $2,533.74
+
+Largest recoveries
+invoice     carrier             billed   expected  recoverable  rules
+----------  ---------------  ---------  ---------  -----------  -----
+CDR-010287  Cedar Truckload  $2,052.80      $0.00    $2,052.80  FA009
+ALD-010469  Alder LTL        $1,306.98      $0.00    $1,306.98  FA001
+ALD-010797  Alder LTL          $738.66      $0.00      $738.66  FA001
+CDR-010232  Cedar Truckload  $5,248.21  $4,571.73      $676.48  FA002
+CDR-010231  Cedar Truckload  $5,284.66  $4,642.55      $642.11  FA002
+ALD-010563  Alder LTL          $638.97      $0.00      $638.97  FA001
+ALD-010477  Alder LTL          $603.70      $0.00      $603.70  FA001
+CDR-010197  Cedar Truckload  $5,122.68  $4,606.20      $516.48  FA002
+CDR-010214  Cedar Truckload  $4,441.19  $3,981.20      $459.99  FA002
+CDR-010282  Cedar Truckload  $3,581.07  $3,172.64      $408.43  FA002

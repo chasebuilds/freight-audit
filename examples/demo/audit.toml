@@ -1,0 +1,14 @@
+# freight-audit settings. Every number here is an example: set them to your own audit policy.
+
+# Dates after this day are in the future (FA015). Leave it out to skip that rule.
+as_of = 2026-08-15
+
+# Money differences at or below this amount are not findings (rounding on carrier systems).
+tolerance = "0.50"
+
+# Billed weight may exceed the shipment weight by this percent before FA007 fires.
+weight_tolerance_pct = "2"
+
+# Same BOL, carrier and total billed again within this many days is a duplicate (FA001).
+# The same pro number billed twice is a duplicate at any distance.
+duplicate_window_days = 60

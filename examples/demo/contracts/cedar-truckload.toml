@@ -1,0 +1,117 @@
+# Synthetic contract for an invented carrier. Rates, fuel tables and terms are invented
+# for the freight-audit demo; they are not a real tariff.
+
+carrier = "Cedar Truckload"
+mode = "FTL"
+effective = 2026-01-01
+
+[terms]
+net_days = 30
+early_pay_pct = "2"
+early_pay_days = 10
+invoice_window_days = 60
+
+[ftl]
+discount_pct = "0"
+minimum = "750.00"
+
+[[ftl.lanes]]
+origin = "303"
+dest = "331"
+miles = 1311
+per_mile = "2.58"
+
+[[ftl.lanes]]
+origin = "303"
+dest = "441"
+miles = 443
+per_mile = "2.52"
+
+[[ftl.lanes]]
+origin = "303"
+dest = "606"
+miles = 849
+per_mile = "2.88"
+
+[[ftl.lanes]]
+origin = "303"
+dest = "640"
+miles = 892
+flat = "1250.00"
+
+[[ftl.lanes]]
+origin = "303"
+dest = "752"
+miles = 1004
+per_mile = "2.26"
+
+[[ftl.lanes]]
+origin = "462"
+dest = "331"
+miles = 1076
+per_mile = "2.85"
+
+[[ftl.lanes]]
+origin = "462"
+dest = "441"
+miles = 1280
+per_mile = "2.69"
+
+[[ftl.lanes]]
+origin = "462"
+dest = "606"
+miles = 1297
+per_mile = "2.91"
+
+[[ftl.lanes]]
+origin = "462"
+dest = "640"
+miles = 1265
+per_mile = "2.82"
+
+[[ftl.lanes]]
+origin = "462"
+dest = "752"
+miles = 789
+per_mile = "2.87"
+
+[[fuel]]
+effective = 2026-01-01
+basis = "per_mile"
+steps = [
+  { at_least = "3.000", surcharge = "0.35" },
+  { at_least = "3.100", surcharge = "0.40" },
+  { at_least = "3.200", surcharge = "0.45" },
+  { at_least = "3.300", surcharge = "0.50" },
+  { at_least = "3.400", surcharge = "0.55" },
+  { at_least = "3.500", surcharge = "0.60" },
+  { at_least = "3.600", surcharge = "0.65" },
+  { at_least = "3.700", surcharge = "0.70" },
+  { at_least = "3.800", surcharge = "0.75" },
+  { at_least = "3.900", surcharge = "0.80" },
+  { at_least = "4.000", surcharge = "0.85" },
+  { at_least = "4.100", surcharge = "0.90" },
+  { at_least = "4.200", surcharge = "0.95" },
+  { at_least = "4.300", surcharge = "1.00" },
+  { at_least = "4.400", surcharge = "1.05" },
+  { at_least = "4.500", surcharge = "1.10" },
+  { at_least = "4.600", surcharge = "1.15" },
+  { at_least = "4.700", surcharge = "1.20" },
+  { at_least = "4.800", surcharge = "1.25" },
+  { at_least = "4.900", surcharge = "1.30" },
+]
+
+[accessorials.DETN]
+description = "Detention per occurrence"
+price = "75.00"
+requires_request = false
+
+[accessorials.STOP]
+description = "Extra stop"
+price = "150.00"
+requires_request = true
+
+[accessorials.DRVA]
+description = "Driver assist unload"
+price = "100.00"
+requires_request = true

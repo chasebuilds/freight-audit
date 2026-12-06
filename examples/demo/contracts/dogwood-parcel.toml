@@ -1,0 +1,180 @@
+# Synthetic contract for an invented carrier. Rates, fuel tables and terms are invented
+# for the freight-audit demo; they are not a real tariff.
+
+carrier = "Dogwood Parcel"
+mode = "parcel"
+effective = 2026-01-01
+
+[terms]
+net_days = 21
+early_pay_pct = "0"
+early_pay_days = 0
+invoice_window_days = 90
+
+[parcel]
+discount_pct = "22"
+minimum = "9.50"
+
+[parcel.zones.2]
+per_piece = "7.40"
+per_lb = "0.31"
+
+[parcel.zones.3]
+per_piece = "8.25"
+per_lb = "0.38"
+
+[parcel.zones.4]
+per_piece = "9.10"
+per_lb = "0.45"
+
+[parcel.zones.5]
+per_piece = "9.95"
+per_lb = "0.52"
+
+[parcel.zones.6]
+per_piece = "10.80"
+per_lb = "0.59"
+
+[parcel.zones.7]
+per_piece = "11.65"
+per_lb = "0.66"
+
+[parcel.zones.8]
+per_piece = "12.50"
+per_lb = "0.73"
+
+[[parcel.lanes]]
+origin = "303"
+dest = "191"
+zone = "5"
+
+[[parcel.lanes]]
+origin = "303"
+dest = "281"
+zone = "6"
+
+[[parcel.lanes]]
+origin = "303"
+dest = "331"
+zone = "6"
+
+[[parcel.lanes]]
+origin = "303"
+dest = "441"
+zone = "8"
+
+[[parcel.lanes]]
+origin = "303"
+dest = "606"
+zone = "2"
+
+[[parcel.lanes]]
+origin = "303"
+dest = "640"
+zone = "6"
+
+[[parcel.lanes]]
+origin = "303"
+dest = "752"
+zone = "3"
+
+[[parcel.lanes]]
+origin = "303"
+dest = "802"
+zone = "8"
+
+[[parcel.lanes]]
+origin = "303"
+dest = "850"
+zone = "3"
+
+[[parcel.lanes]]
+origin = "303"
+dest = "972"
+zone = "8"
+
+[[parcel.lanes]]
+origin = "462"
+dest = "191"
+zone = "2"
+
+[[parcel.lanes]]
+origin = "462"
+dest = "281"
+zone = "7"
+
+[[parcel.lanes]]
+origin = "462"
+dest = "331"
+zone = "6"
+
+[[parcel.lanes]]
+origin = "462"
+dest = "441"
+zone = "7"
+
+[[parcel.lanes]]
+origin = "462"
+dest = "606"
+zone = "2"
+
+[[parcel.lanes]]
+origin = "462"
+dest = "640"
+zone = "7"
+
+[[parcel.lanes]]
+origin = "462"
+dest = "752"
+zone = "6"
+
+[[parcel.lanes]]
+origin = "462"
+dest = "802"
+zone = "5"
+
+[[parcel.lanes]]
+origin = "462"
+dest = "850"
+zone = "5"
+
+[[parcel.lanes]]
+origin = "462"
+dest = "972"
+zone = "3"
+
+[[fuel]]
+effective = 2026-01-01
+basis = "percent"
+steps = [
+  { at_least = "3.000", surcharge = "9.0" },
+  { at_least = "3.100", surcharge = "9.5" },
+  { at_least = "3.200", surcharge = "10.0" },
+  { at_least = "3.300", surcharge = "10.5" },
+  { at_least = "3.400", surcharge = "11.0" },
+  { at_least = "3.500", surcharge = "11.5" },
+  { at_least = "3.600", surcharge = "12.0" },
+  { at_least = "3.700", surcharge = "12.5" },
+  { at_least = "3.800", surcharge = "13.0" },
+  { at_least = "3.900", surcharge = "13.5" },
+  { at_least = "4.000", surcharge = "14.0" },
+  { at_least = "4.100", surcharge = "14.5" },
+  { at_least = "4.200", surcharge = "15.0" },
+  { at_least = "4.300", surcharge = "15.5" },
+  { at_least = "4.400", surcharge = "16.0" },
+  { at_least = "4.500", surcharge = "16.5" },
+  { at_least = "4.600", surcharge = "17.0" },
+  { at_least = "4.700", surcharge = "17.5" },
+  { at_least = "4.800", surcharge = "18.0" },
+  { at_least = "4.900", surcharge = "18.5" },
+]
+
+[accessorials.RESD]
+description = "Residential surcharge"
+price = "4.85"
+requires_request = true
+
+[accessorials.ADSG]
+description = "Adult signature"
+price = "6.50"
+requires_request = true
